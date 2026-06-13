@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест определения модели телефона</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .code {
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .feature {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #2196F3;
+        }
+        .test-button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        .test-button:hover {
+            background: #45a049;
+        }
+        .result {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            display: none;
+        }
+        .result.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Тест определения модели телефона</h1>
+        
+        <div class="info-box">
+            <h2>Что можно узнать о телефоне:</h2>
+            <p>Наш расширенный коллектор может определить более 30 параметров вашего телефона.</p>
+        </div>
+        
+        <div class="feature-list">
+            <div class="feature">
+                <h3>📊 Основная информация</h3>
+                <ul>
+                    <li>Точная модель телефона</li>
+                    <li>Производитель (Samsung, Apple, Google и т.д.)</li>
+                    <li>Версия операционной системы</li>
+                    <li>Архитектура процессора</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3>🖥️ Характеристики экрана</h3>
+                <ul>
+                    <li>Разрешение экрана</li>
+                    <li>Плотность пикселей (PPI)</li>
+                    <li>Тип экрана (Retina, HD и т.д.)</li>
+                    <li>Текущая ориентация</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3>⚙️ Технические параметры</h3>
+                <ul>
+                    <li>Количество ядер процессора</li>
+                    <li>Объем оперативной памяти</li>
+                    <li>Тип сетевого соединения</li>
+                    <li>Состояние батареи</li>
+                </ul>
+            </div>
+            
+            <div class="feature">
+                <h3>📍 Геоданные</h3>
+                <ul>
+                    <li>IP адрес</li>
+                    <li>Геолокация (город, страна)</li>
+                    <li>GPS координаты (если разрешено)</li>
+                    <li>Провайдер интернета</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <h3>⚠️ Как это работает:</h3>
+            <p>Коллектор использует два метода определения модели:</p>
+            <ol>
+                <li><strong>Client Hints API</strong> (современный метод) - прямое получение модели от браузера</li>
+                <li><strong>Анализ User-Agent</strong> (резервный метод) - определение по строке браузера</li>
+            </ol>
+            <p>Для некоторых данных (GPS, камера) потребуется ваше разрешение.</p>
+        </div>
+        
+        <h2>🧪 Быстрый тест</h2>
+        <p>Нажмите кнопку ниже, чтобы увидеть, какую информацию можно получить о вашем телефоне:</p>
+        
+        <button class="test-button" onclick="runQuickTest()">Запустить быстрый тест</button>
+        
+        <div id="testResult" class="result"></div>
+        
+        <h2>🚀 Полный тест</h2>
+        <p>Для полного теста со всеми функциями откройте основной коллектор:</p>
+        <a href="collector.html" class="test-button">Открыть полный коллектор</a>
+        <a href="test_collector.html" class="test-button" style="background: #2196F3;">Тестовая страница с документацией</a>
+        
+        <h2>📱 Примеры определения моделей:</h2>
+        <div class="code">
+// User-Agent Android телефона:
+Mozilla/5.0 (Linux; Android 13; SM-S901B) AppleWebKit/...
+→ Модель: Samsung Galaxy S22 (SM-S901B)
+→ Производитель: Samsung
+→ ОС: Android 13
+
+// User-Agent iPhone:
+Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/...
+→ Модель: iPhone (определяется по коду модели)
+→ Производитель: Apple
+→ ОС: iOS 17.0
+
+// User-Agent Google Pixel:
+Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/...
+→ Модель: Google Pixel 8 Pro
+→ Производитель: Google
+→ ОС: Android 14
+        </div>
+        
+        <div class="info-box">
+            <h3>🔒 Безопасность и конфиденциальность</h3>
+            <p>Все данные обрабатываются только в вашем браузере. Никакая информация не отправляется на сервер без вашего явного разрешения (кроме настроенного Telegram бота).</p>
+            <p>Вы всегда видите, какие данные собираются и можете отказаться от предоставления чувствительной информации.</p>
+        </div>
+    </div>
+    
+    <script>
+        function runQuickTest() {
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.innerHTML = '<h3>🔍 Сбор информации...</h3>';
+            resultDiv.classList.add('active');
+            
+            // Быстрый сбор базовой информации
+            const info = {
+                userAgent: navigator.userAgent,
+                platform: navigator.platform,
+                screen: `${window.screen.width}x${window.screen.height}`,
+                pixelRatio: window.devicePixelRatio,
+                language: navigator.language,
+                cookiesEnabled: navigator.cookieEnabled,
+                touchSupport: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
+                orientation: window.screen.orientation ? window.screen.orientation.type : 'unknown'
+            };
+            
+            // Определение типа устройства
+            let deviceType = 'Компьютер';
+            let deviceModel = 'Не определено';
+            
+            if (info.userAgent.includes('Android')) {
+                deviceType = 'Android телефон';
+                const match = info.userAgent.match(/Android\s[\d\.]+;\s([^;)]+)/);
+                if (match && match[1]) {
+                    deviceModel = match[1].trim();
+                    if (deviceModel.includes('Build/')) {
+                        deviceModel = deviceModel.split('Build/')[0].trim();
+                    }
+                }
+            } else if (info.userAgent.includes('iPhone')) {
+                deviceType = 'iPhone';
+                deviceModel = 'iPhone';
+                const match = info.userAgent.match(/iPhone(\d+,\d+)/);
+                if (match && match[1]) {
+                    deviceModel = `iPhone (код модели: ${match[1]})`;
+                }
+            } else if (info.userAgent.includes('iPad')) {
+                deviceType = 'iPad';
+                deviceModel = 'iPad';
+            }
+            
+            // Формирование результата
+            let resultHTML = '<h3>📊 Результаты быстрого теста:</h3>';
+            resultHTML += `<p><strong>Тип устройства:</strong> ${deviceType}</p>`;
+            resultHTML += `<p><strong>Модель:</strong> ${deviceModel}</p>`;
+            resultHTML += `<p><strong>Платформа:</strong> ${info.platform}</p>`;
+            resultHTML += `<p><strong>Экран:</strong> ${info.screen} (${info.pixelRatio}x плотность)</p>`;
+            resultHTML += `<p><strong>Язык:</strong> ${info.language}</p>`;
+            resultHTML += `<p><strong>Ориентация:</strong> ${info.orientation}</p>`;
+            resultHTML += `<p><strong>Сенсорный экран:</strong> ${info.touchSupport ? 'Да' : 'Нет'}</p>`;
+            resultHTML += `<p><strong>Куки включены:</strong> ${info.cookiesEnabled ? 'Да' : 'Нет'}</p>`;
+            
+            resultHTML += '<br><p><em>Для получения полной информации используйте основной коллектор.</em></p>';
+            
+            resultDiv.innerHTML = resultHTML;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест коллектора</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        iframe { width: 100%; height: 600px; border: 2px solid #ccc; }
+        .info { background: #f0f0f0; padding: 15px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Тест расширенного коллектора данных</h1>
+    
+    <div class="info">
+        <h3>Что собирает обновленный collector.html:</h3>
+        <ul>
+            <li>🌐 IP адрес и геолокация</li>
+            <li>📱 Информация об устройстве и ОС</li>
+            <li>🖥 Данные о браузере и экране</li>
+            <li>🍪 Все куки, localStorage, sessionStorage</li>
+            <li>🔋 Информация о батарее</li>
+            <li>📍 GPS координаты (если разрешено)</li>
+            <li>📹 Информация о медиаустройствах (камера, микрофон)</li>
+            <li>🔐 Статусы разрешений</li>
+            <li>🎮 Информация о GPU и железе</li>
+            <li>🌐 Локальный IP через WebRTC</li>
+            <li>📡 Данные о сенсорах устройства</li>
+            <li>🎨 WebGL и Canvas fingerprint</li>
+            <li>🆔 Уникальный отпечаток устройства</li>
+        </ul>
+        
+        <p><strong>Функции:</strong></p>
+        <ul>
+            <li>📤 Отправка данных в Telegram (нужно настроить BOT_TOKEN и CHAT_ID)</li>
+            <li>📥 Скачивание всех данных в JSON файл</li>
+            <li>💾 Автоматическое сохранение истории в localStorage</li>
+            <li>📜 Просмотр истории собранных данных</li>
+        </ul>
+    </div>
+    
+    <h2>Запуск коллектора:</h2>
+    <iframe src="collector.html"></iframe>
+    
+    <div class="info">
+        <h3>Для настройки Telegram бота:</h3>
+        <ol>
+            <li>Создайте бота через @BotFather в Telegram</li>
+            <li>Получите токен бота</li>
+            <li>Узнайте свой chat_id через @userinfobot</li>
+            <li>Вставьте значения в файле collector.html в переменные BOT_TOKEN и CHAT_ID</li>
+        </ol>
+        
+        <p><strong>Примечание:</strong> Некоторые функции требуют разрешения пользователя (геолокация, камера, микрофон).</p>
+    </div>
+</body>
+</html>

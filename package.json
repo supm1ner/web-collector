@@ -1,0 +1,22 @@
+{
+  "name": "device-data-collector",
+  "version": "1.0.0",
+  "description": "Расширенный сборщик данных об устройстве пользователя",
+  "main": "collector.html",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"Откройте test_collector.html в браузере\"",
+    "dev": "npx live-server ."
+  },
+  "keywords": [
+    "device",
+    "data",
+    "collector",
+    "fingerprint",
+    "telegram"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
